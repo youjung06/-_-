@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>회원가입</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            margin: 0;
+            font-family: sans-serif;
+            background-color: #faf9f7;
+        }
+
+        header {
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        h1 {
+            color: #006b60;
+        }
+
+        section {
+            width: 450px;
+            margin: 30px auto;
+            padding: 40px 30px;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .input-box {
+            margin-bottom: 20px;
+        }
+
+        .input-box label {
+            display: block;
+            font-size: 13px;
+            color: #555;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        input[type="password"] {
+            width: 100%;
+            height: 45px;
+            padding: 0 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+
+        .error-msg {
+            color: #e74c3c;
+            font-size: 11px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .terms {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 5px;
+            border: 1px solid #d3d3d3;
+            margin-bottom: 20px;
+            font-size: 13px;
+            color: #333;
+            line-height: 2.0;
+        }
+
+        .submit-btn {
+            width: 100%;
+            height: 50px;
+            background: #a5c29f;
+            border-radius: 6px;
+            color: white;
+            border: none;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            background: #8db086;
+        }
+
+        .links {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 13px;
+        }
+
+        .links a {
+            color: #76a486;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>회원가입</h1>
+    </header>
+    <section>
+        <div class="input-box">
+            <label>아이디 *</label>
+            <input type="text" id="reg-id" placeholder="영문, 숫자 4~12자리">
+            <div class="error-msg" id="id-error">아이디는 영문 대소문자, 숫자 4~12자리로 입력해주세요.</div>
+        </div>
+        <div class="input-box">
+            <label>비밀번호 *</label>
+            <input type="password" id="reg-pw" placeholder="영문, 숫자, 특수문자 포함 8~16자리">
+            <div class="error-msg" id="pw-error">비밀번호는 영문, 숫자, 특수문자 포함 8~16자리로 입력해주세요.</div>
+        </div>
+        <div class="input-box">
+            <label>비밀번호 확인 *</label>
+            <input type="password" id="reg-pw2" placeholder="비밀번호 재입력">
+            <div class="error-msg" id="pw2-error">비밀번호가 일치하지 않습니다.</div>
+        </div>
+        <div class="input-box">
+            <label>이름 *</label>
+            <input type="text" id="reg-name" placeholder="한글 또는 영문 2~10자리">
+            <div class="error-msg" id="name-error">이름은 한글 또는 영문 2~10자리로 입력해주세요.</div>
+        </div>
+        <div class="terms">
+            <label
+                style="font-weight:bold; display:block; border-bottom:1px solid #ddd; padding-bottom:8px; margin-bottom:8px;">
+                <input type="checkbox" id="term-all" onclick="checkAll()"> 전체 동의합니다.
+            </label>
+            <label style="display:block;"><input type="checkbox" class="term-chk" id="term-1"> 이용약관 동의 (필수)</label>
+            <label style="display:block;"><input type="checkbox" class="term-chk" id="term-2"> 개인정보 수집·이용 동의
+                (필수)</label>
+            <div class="error-msg" id="term-error">필수 약관에 모두 동의해주세요.</div>
+        </div>
+        <button class="submit-btn" onclick="register()">가입하기</button>
+        <div class="links"><a href="login.html">이미 계정이 있으신가요? 로그인</a></div>
+    </section>
+
+    <script>
+        // 1. '전체 동의합니다' 체크박스 기능
+        function checkAll() {
+            const isChecked = document.getElementById('term-all').checked; // 전체 동의 상태
+            const checkboxes = document.querySelectorAll('.term-chk'); // 하위 체크박스들
+            checkboxes.forEach(cb => cb.checked = isChecked); // 모두 동일하게 변경
+        }
+
+        // 2. 에러 메시지 보이기/숨기기 함수
+        function showError(id, show) {
+            document.getElementById(id).style.display = show ? 'block' : 'none';
+        }
+
+        // 3. 가입하기 로직 (유효성 검사 및 저장)
+        function register() {
+            // 입력값 변수 저장
+            const id = document.getElementById('reg-id').value;
+            const pw = document.getElementById('reg-pw').value;
+            const pw2 = document.getElementById('reg-pw2').value;
+            const name = document.getElementById('reg-name').value;
+            const term1 = document.getElementById('term-1').checked;
+            const term2 = document.getElementById('term-2').checked;
+
+            // 정규표현식 규칙 설정
+            const idRegex = /^[a-zA-Z0-9]{4,12}$/;
+            const pwRegex = /^(?=.*[A-Za-z])(?=.*\d)(?=.*[@$!%*#?&])[A-Za-z\d@$!%*#?&]{8,16}$/;
+            const nameRegex = /^[가-힣a-zA-Z]{2,10}$/;
+
+            let isValid = true; // 통과 여부
+
+            // 검증 로직
+            if (!idRegex.test(id)) { showError('id-error', true); isValid = false; } else { showError('id-error', false); }
+            if (!pwRegex.test(pw)) { showError('pw-error', true); isValid = false; } else { showError('pw-error', false); }
+            if (pw !== pw2 || !pw2) { showError('pw2-error', true); isValid = false; } else { showError('pw2-error', false); }
+            if (!nameRegex.test(name)) { showError('name-error', true); isValid = false; } else { showError('name-error', false); }
+            if (!term1 || !term2) { showError('term-error', true); isValid = false; } else { showError('term-error', false); }
+
+            // 실패 시 중단
+            if (!isValid) return;
+
+            // 로컬 스토리지에 회원 정보 저장
+            const users = JSON.parse(localStorage.getItem('users') || '{}');
+            if (users[id]) {
+                alert("이미 존재하는 아이디입니다.");
+                return;
+            }
+            users[id] = { pw: pw, name: name };
+            localStorage.setItem('users', JSON.stringify(users));
+
+            alert("회원가입 성공! 로그인 페이지로 이동합니다.");
+            location.href = "login.html";
+        }
+    </script>
+</body>
+
+</html>

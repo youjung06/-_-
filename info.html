@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>사이트 소개</title>
+    <link rel="stylesheet" href="main.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <header>
+        <nav>
+            <div class="allE" title="메인화면 이동"><i class="fa-solid fa-house" style="color: #a5c29f;"></i></div>
+            <div class="allE" title="베스트 셀러"><i class="fa-solid fa-crown" style="color: #a5c29f;"></i></div>
+            <div class="allE" title="내가 담은 책들"><i class="fa-solid fa-book-open" style="color: #a5c29f;"></i></div>
+            <div class="allE" title="장르별 도서 찾기"><i class="fa-solid fa-list" style="color: #a5c29f;"></i></div>
+            <div class="allE" title="사이트 소개"><i class="fa-solid fa-info" style="color: #a5c29f;"></i></div>
+        </nav>
+        <div id="search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" placeholder="검색">
+        </div>
+        <div class="profile-wrap">
+            <div id="myProfile"></div>
+            <i class="fa-solid fa-angle-down" id="menu-btn" style="color: rgb(188, 190, 193); cursor: pointer;"></i>
+            <div id="popup-menu">
+                <a href="login.html">로그인</a>
+                <a href="form.html">회원가입</a>
+            </div>
+        </div>
+    </header>
+
+    <section>
+
+        <h2 class="section-title"><i class="fa-solid fa-info-circle"></i> 사이트 소개</h2>
+        <div
+            style="background:white; padding:40px; border-radius:15px; box-shadow:0 4px 10px rgba(0,0,0,0.05); line-height:1.8; color:#444;">
+            <h3 style="color:#006b60; margin-bottom:15px;">무제한 도서검색 플랫폼에 오신 것을 환영합니다.</h3>
+            <p>저희 서비스는 사용자들이 쉽고 빠르게 원하는 도서를 검색하고 서재에 담을 수 있도록 돕는 서비스입니다.</p>
+            <p>왼쪽 사이드바 메뉴를 통해 베스트셀러, 장르별 추천 도서를 만나보세요!</p>
+        </div>
+
+        <footer>
+            <h3><i class="fa-solid fa-book-open"></i> 독서의 모든 것, 무제한 도서검색 플랫폼</h3>
+            <p>밀리의 서재처럼 언제 어디서나 베스트셀러와 신간을 즐겨보세요.</p>
+        </footer>
+    </section>
+    <script src="main.js"></script>
+    <script src="auth.js"></script>
+</body>
+
+</html>

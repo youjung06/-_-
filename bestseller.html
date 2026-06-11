@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>베스트셀러</title>
+    <link rel="stylesheet" href="main.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <header>
+        <nav>
+            <div class="allE" title="메인화면 이동"><i class="fa-solid fa-house" style="color: #a5c29f;"></i></div>
+            <div class="allE" title="베스트 셀러"><i class="fa-solid fa-crown" style="color: #a5c29f;"></i></div>
+            <div class="allE" title="내가 담은 책들"><i class="fa-solid fa-book-open" style="color: #a5c29f;"></i></div>
+            <div class="allE" title="장르별 도서 찾기"><i class="fa-solid fa-list" style="color: #a5c29f;"></i></div>
+            <div class="allE" title="사이트 소개"><i class="fa-solid fa-info" style="color: #a5c29f;"></i></div>
+        </nav>
+        <div id="search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" placeholder="검색">
+        </div>
+        <div class="profile-wrap">
+            <div id="myProfile"></div>
+            <i class="fa-solid fa-angle-down" id="menu-btn" style="color: rgb(188, 190, 193); cursor: pointer;"></i>
+            <div id="popup-menu">
+                <a href="login.html">로그인</a>
+                <a href="form.html">회원가입</a>
+            </div>
+        </div>
+    </header>
+
+    <section>
+
+        <h2 class="section-title"><i class="fa-solid fa-crown"></i> 실시간 베스트셀러</h2>
+        <div class="horizontal-scroll" style="margin-top:30px;">
+            <div class="book-card"><img src="image/book1.png" alt="책표지">
+                <h4>1. 별의 기억</h4>
+            </div>
+            <div class="book-card"><img src="image/book2.png" alt="책표지">
+                <h4>2. 달빛 아래 연가</h4>
+            </div>
+            <div class="book-card"><img src="image/book4.png" alt="책표지">
+                <h4>3. 매일 10분, 나를 위한 시간</h4>
+            </div>
+        </div>
+
+        <footer>
+            <h3><i class="fa-solid fa-book-open"></i> 독서의 모든 것, 무제한 도서검색 플랫폼</h3>
+            <p>언제 어디서나 베스트셀러와 신간을 즐겨보세요.</p>
+        </footer>
+    </section>
+    <script src="main.js"></script>
+    <script src="auth.js"></script>
+</body>
+
+</html>

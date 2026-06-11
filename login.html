@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>로그인 페이지</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            margin: 0;
+            font-family: sans-serif;
+            background-color: #faf9f7;
+        }
+
+        header {
+            text-align: center;
+            margin-top: 80px;
+        }
+
+        h1 {
+            color: #006b60;
+        }
+
+        section {
+            width: 400px;
+            margin: 30px auto;
+            padding: 40px 30px;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .input-box {
+            margin-bottom: 20px;
+        }
+
+        input[type="text"],
+        input[type="password"] {
+            width: 100%;
+            height: 45px;
+            padding: 0 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-size: 15px;
+        }
+
+        .error-msg {
+            color: #e74c3c;
+            font-size: 11px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .recaptcha {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: #f9f9f9;
+            border: 1px solid #d3d3d3;
+            border-radius: 3px;
+            padding: 12px 15px;
+            margin-bottom: 20px;
+            box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .recaptcha-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .recaptcha-left input[type="checkbox"] {
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+        }
+
+        .recaptcha-left label {
+            font-size: 14px;
+            color: #333;
+            cursor: pointer;
+        }
+
+        .recaptcha-right {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .recaptcha-right i {
+            font-size: 24px;
+            color: #4285F4;
+            margin-bottom: 4px;
+        }
+
+        .recaptcha-right span {
+            font-size: 10px;
+            color: #555;
+        }
+
+        .submit-btn {
+            width: 100%;
+            height: 50px;
+            background: #a5c29f;
+            border-radius: 6px;
+            color: white;
+            border: none;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            background: #8db086;
+        }
+
+        .links {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 13px;
+        }
+
+        .links a {
+            color: #76a486;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+
+        .links a:hover {
+            text-decoration: underline;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>로그인</h1>
+    </header>
+    <section>
+        <div class="input-box">
+            <input type="text" id="login-id" placeholder="아이디를 입력해주세요">
+            <div class="error-msg" id="login-id-error">아이디를 입력해주세요.</div>
+        </div>
+        <div class="input-box">
+            <input type="password" id="login-pw" placeholder="비밀번호를 입력해주세요">
+            <div class="error-msg" id="login-pw-error">비밀번호를 입력해주세요.</div>
+        </div>
+        <div class="recaptcha">
+            <div class="recaptcha-left">
+                <input type="checkbox" id="robot-check">
+                <label for="robot-check">로봇이 아닙니다</label>
+            </div>
+            <div class="recaptcha-right">
+                <i class="fa-solid fa-arrows-spin"></i><span>reCAPTCHA</span>
+            </div>
+        </div>
+        <button class="submit-btn" onclick="loginCheck()">로그인</button>
+        <div class="links"><a href="form.html">회원가입</a></div>
+        <div style="text-align:center; margin-top:15px;"><a href="mainPage.html"
+                style="font-size:13px; color:#999; text-decoration:none;">메인으로 돌아가기</a></div>
+    </section>
+
+    <script>
+        function loginCheck() {
+            // 1. 입력값 앞뒤 공백 제거
+            const id = document.getElementById('login-id').value.trim();
+            const pw = document.getElementById('login-pw').value.trim();
+            const robotChecked = document.getElementById('robot-check').checked;
+
+            let isValid = true;
+
+            // 2. 누락값 체크
+            if (!id) { document.getElementById('login-id-error').style.display = 'block'; isValid = false; }
+            else { document.getElementById('login-id-error').style.display = 'none'; }
+            if (!pw) { document.getElementById('login-pw-error').style.display = 'block'; isValid = false; }
+            else { document.getElementById('login-pw-error').style.display = 'none'; }
+
+            if (!isValid) return; // 누락 시 중단
+
+            // 3. 로봇 체크 확인
+            if (!robotChecked) {
+                alert("로봇이 아닙니다에 체크를 완료해주세요.");
+                return;
+            }
+
+            // 4. 로컬 스토리지 데이터 대조 (로그인 검증)
+            const users = JSON.parse(localStorage.getItem('users') || '{}');
+            if (users[id] && users[id].pw === pw) {
+                alert(users[id].name + "님 환영합니다!");
+                // 로그인 세션 발급
+                sessionStorage.setItem('loggedInUser', id);
+                sessionStorage.setItem('loggedInName', users[id].name);
+                location.href = "mainPage.html"; // 성공 시 메인 이동
+            } else {
+                alert("아이디 또는 비밀번호가 일치하지 않거나, 가입되지 않은 회원입니다.");
+            }
+        }
+    </script>
+</body>
+
+</html>
